@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" id="ati" href="">
 <title>Personal Finance 2027</title>
 <style>
-:root{--bg:#0b0d12;--card:#141821;--card2:#1b2030;--line:#252c3b;--tx:#e9edf5;--mut:#8a94a8;--acc:#9b8cff;--pink:#ff7ab6;--g:#3ddc97;--r:#ff6b6b;--a:#ffc04d;--b:#5fb3ff}
+:root{--bg:#0b0d12;--card:#141821;--card2:#1b2030;--line:#252c3b;--tx:#e9edf5;--mut:#8a94a8;--acc:#9b8cff;--pink:#ff7ab6;--g:#3ddc97;--r:#ff6b6b;--a:#ffc04d;--b:#5fb3ff;--gold:#e3b95f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
 #app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 96px)}
@@ -42,11 +42,11 @@ i.b1,i.b2{display:inline-block;width:42%;border-radius:5px 5px 2px 2px;min-heigh
 .chip.fam{background:#ff7ab620;color:var(--pink)}.chip.ok{background:#3ddc9720;color:var(--g)}.chip.warn{background:#ffc04d20;color:var(--a)}
 .row2{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px dashed var(--line)}.row2:last-child{border:0}.row2 b{font-variant-numeric:tabular-nums}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:600;margin-top:8px;background:var(--card2);color:var(--tx)}
-.btn.pri{background:linear-gradient(135deg,var(--acc),var(--pink));color:#fff}.btn.del{background:#ff6b6b1a;color:var(--r)}
+.btn.pri{background:linear-gradient(135deg,#2fbf7f,#e3b95f);color:#0b0d12}.btn.del{background:#ff6b6b1a;color:var(--r)}
 .btn.sm{display:inline-block;width:auto;padding:7px 11px;font-size:13px;margin:4px 4px 0 0;border-radius:9px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;font-weight:600;text-align:left;color:var(--tx);font-size:15px}
-.tile span{display:block;font-size:24px;margin-bottom:6px}.tile small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:2px}
+.tile span{display:block;margin-bottom:8px}.tile small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:2px}
 .ind{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.ind:last-child{border:0}.ind .ic{font-size:20px}
 .prog{height:9px;background:var(--card2);border-radius:9px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#9df2c9)}
 table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
@@ -56,8 +56,8 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:
 .seg{display:flex;background:var(--card2);border-radius:11px;padding:3px;gap:3px}.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px;border-radius:9px;font-weight:600;font-size:14px}.seg button.on{background:var(--acc);color:#fff}
 nav{position:fixed;left:0;right:0;bottom:0;background:#0f121acc;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
 nav button{background:none;border:0;color:var(--mut);font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:4px 0}
-nav button span{font-size:20px;opacity:.55}nav button.on{color:var(--tx)}nav button.on span{opacity:1}
-nav .plus{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--pink));color:#fff;font-size:30px;margin-top:-22px;box-shadow:0 6px 20px #9b8cff55;justify-content:center}
+nav button span{display:flex;color:var(--gold);opacity:.6}nav button.on{color:var(--tx)}nav button.on span{color:var(--g);opacity:1}svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h1 small svg.i{width:14px;height:14px;color:var(--gold);vertical-align:-2px}.tile span{color:var(--gold)}.tile span svg.i{width:28px;height:28px}.ind .ic svg.i{width:22px;height:22px}.ind .ic .okc{color:var(--g)}.ind .ic .wtc{color:var(--gold)}
+nav .plus{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2fbf7f,#e3b95f);color:#0b0d12;font-size:32px;font-weight:300;margin-top:-22px;box-shadow:0 6px 20px #2fbf7f44;justify-content:center}
 #modal{position:fixed;inset:0;background:#000a;display:none;z-index:10;align-items:flex-end;justify-content:center}#modal.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 20px);border-top:1px solid var(--line)}
 .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:17px}.x{background:var(--card2);border:0;color:var(--tx);width:32px;height:32px;border-radius:50%}
@@ -70,16 +70,12 @@ a{color:var(--b)}
 </head>
 <body>
 <div id="app"></div>
-<nav id="nav">
- <button data-v="home" onclick="go('home')"><span>🌿</span>Início</button>
- <button data-v="mov" onclick="go('mov')"><span>📗</span>Movim.</button>
- <button class="plus" onclick="txForm()">+</button>
- <button data-v="ind" onclick="go('ind')"><span>🏆</span>Independ.</button>
- <button data-v="more" onclick="go('more')"><span>✨</span>Mais</button>
-</nav>
+<nav id="nav"></nav>
 <div id="modal" onclick="if(event.target===this)closeM()"></div>
 <input type="file" id="fileIn" accept=".json,application/json" style="display:none" onchange="importFile(this)">
 <script>
+const SV=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
+const I={home:SV('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>'),list:SV('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/>'),fly:SV('<path d="M12 8v12"/><path d="M12 10C10.5 5.5 5 3 3.4 5.4 2 7.6 4 11.5 9 12c-3.5.8-4.6 4-2.8 5.8 1.9 1.6 4.6-.6 5.8-4"/><path d="M12 10c1.5-4.5 7-7 8.6-4.6 1.4 2.2-.6 6.1-5.6 6.6 3.5.8 4.6 4 2.8 5.8-1.9 1.6-4.6-.6-5.8-4"/><path d="M10 4.5 12 8l2-3.5"/>'),menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),cal:SV('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),card:SV('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>'),fam:SV('<circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="17" cy="10" r="2.2"/><path d="M16 21v-1a3.8 3.8 0 0 1 5.5-3.3"/>'),up:SV('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),bag:SV('<path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),bulb:SV('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'),gear:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'),flower:SV('<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C10 6 10.5 3 12 3s2 3 0 6.8M14.2 12c3.8-2 6.8-1.5 6.8 0s-3 2-6.8 0M12 14.2c2 3.8 1.5 6.8 0 6.8s-2-3-0-6.8M9.8 12C6 14 3 13.5 3 12s3-2 6.8 0"/>'),ok:'<span class="okc">'+SV('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>')+'</span>',wait:'<span class="wtc">'+SV('<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>')+'</span>'};
 /* ===== utilitários ===== */
 const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
@@ -174,7 +170,7 @@ function vHome(){const E=expand(),s=stats(M,E),al=alerts(M,E),mine=s.out-s.fam,s
  const ev=[...Array(6)].map((_,i)=>addM(M,i-5)).map(m=>Object.assign({m},stats(m,E))),emx=Math.max(1,...ev.map(x=>Math.max(x.out,x.own)));
  const H=H2026.map(r=>`<tr><td>${r[0]}</td><td>${fmtN(r[1])}</td><td>${fmtN(r[2]+r[3])}</td><td>${fmtN(r[4])}</td><td>${fmtN(r[5])}</td></tr>`).join('');
  const avg=i=>sum(H2026,r=>r[i])/12;
- return head('Visão geral','Personal Finance 2027 🌿')+monthBar()
+ return head('Visão geral','Personal Finance 2027 '+I.flower)+monthBar()
  +`<div class="kpis">${kpi('Renda própria',R(s.own),'g')}${kpi('Custo de vida',R(s.out))}${kpi('Pago por mim',R(mine))}${kpi('Pago pela família',R(s.fam),s.fam?'a':'')}${kpi('Sobra do mês',R(sobra),sobra<0?'r':'g')}${kpi('Renda comprometida',s.own?Math.round(s.out/s.own*100)+'%':'—',s.own&&s.out>s.own?'r':'')}</div>`
  +(al.length?card('Alertas',al.map(x=>`<div class="al ${x[0]}">${x[1]}</div>`).join('')):'')
  +card('Para onde foi o dinheiro',cats.length?cats.map(([c,v])=>bar(c,v,mx,` <small class="mut">${Math.round(v/s.out*100)}%</small>`)).join(''):empty('Nenhum gasto em '+ML(M)+'. Toque no + para lançar.'))
@@ -197,7 +193,7 @@ function drawMov(){const el=$('#ml');if(!el)return;const q=QF.toLowerCase();
 function vInd(){const E=expand(),c=S.cfg,ms=IB==='mes'?[M]:[addM(M,-2),addM(M,-1),M];
  const ss=ms.map(m=>stats(m,E)),av=k=>sum(ss,s=>s[k])/ms.length;
  const out=av('out'),own=av('own'),fam=av('fam'),famAj=av('famAj'),inv=+c.investMin||0,need=out+inv,full=out*(1+(+c.reservaPct||0)/100)+inv,gap=need-own,mine=out-fam;
- const I=(ok,t,d)=>`<div class="ind"><div class="ic">${ok?'✅':'🟡'}</div><div><b>${t}</b><div class="mut" style="font-size:13px">${d}</div></div></div>`;
+ const IND=(ok,t,d)=>`<div class="ind"><div class="ic">${ok?I.ok:I.wait}</div><div><b>${t}</b><div class="mut" style="font-size:13px">${d}</div></div></div>`;
  const pm=Math.min(100,own/c.metaMin*100),pi=Math.min(100,own/c.metaIdeal*100);
  return head('Independência financeira','Minha renda × meu custo de vida')+monthBar()
  +`<div class="seg" style="margin-bottom:12px"><button class="${IB==='mes'?'on':''}" onclick="IB='mes';render()">Este mês</button><button class="${IB==='3m'?'on':''}" onclick="IB='3m';render()">Média 3 meses</button></div>`
@@ -206,14 +202,14 @@ function vInd(){const E=expand(),c=S.cfg,ms=IB==='mes'?[M]:[addM(M,-2),addM(M,-1
  <div class="row2"><span>Preciso ganhar (custo + investir ${R(inv)})</span><b>${R(need)}</b></div>
  <div class="row2"><span>${gap>0?'Faltam para a independência':'Sobra além da meta'}</span><b class="${gap>0?'r':'g'}">${R(Math.abs(gap))}</b></div></div>`
  +card('Indicadores',`<table><tr><td>Meu custo de vida</td><td>${R(out)}</td></tr><tr><td>Minha renda própria</td><td class="g">${R(own)}</td></tr><tr><td>Pago por mim</td><td>${R(mine)}</td></tr><tr><td>Pago pela família</td><td class="a">${R(fam)}</td></tr><tr><td>&nbsp;&nbsp;↳ dos quais ajuda (não devolver)</td><td>${R(famAj)}</td></tr><tr><td>Investimento mínimo</td><td>${R(inv)}</td></tr><tr><td>Renda necessária</td><td>${R(need)}</td></tr><tr><td>Com reserva de ${c.reservaPct}%</td><td>${R(full)}</td></tr></table><div class="note">Despesas pagas pela família entram no custo de vida, mesmo sem sair da sua conta.</div>`)
- +card('Três níveis',I(own>=out&&out>0,'1. Independência operacional','Consigo pagar minhas despesas? '+(own>=out?'Sim':'Faltam '+R(out-own)))
-   +I(own>=need&&out>0,'2. Independência planejada','Consigo pagar e investir '+R(inv)+'? '+(own>=need?'Sim':'Faltam '+R(need-own)))
-   +I(own>=full&&fam===0&&out>0,'3. Independência completa','Pago tudo sem ajuda familiar e ainda guardo reserva? '+(fam>0?'A família ainda paga '+R(fam):own>=full?'Sim':'Faltam '+R(full-own))))
+ +card('Três níveis',IND(own>=out&&out>0,'1. Independência operacional','Consigo pagar minhas despesas? '+(own>=out?'Sim':'Faltam '+R(out-own)))
+   +IND(own>=need&&out>0,'2. Independência planejada','Consigo pagar e investir '+R(inv)+'? '+(own>=need?'Sim':'Faltam '+R(need-own)))
+   +IND(own>=full&&fam===0&&out>0,'3. Independência completa','Pago tudo sem ajuda familiar e ainda guardo reserva? '+(fam>0?'A família ainda paga '+R(fam):own>=full?'Sim':'Faltam '+R(full-own))))
  +card('Metas de renda 2027',`<div class="row2"><span>Meta mínima ${R(c.metaMin)}</span><b>${Math.round(pm)}%</b></div><div class="prog"><i style="width:${pm}%"></i></div><div class="row2" style="margin-top:8px"><span>Meta ideal ${R(c.metaIdeal)}</span><b>${Math.round(pi)}%</b></div><div class="prog"><i style="width:${pi}%"></i></div><div class="note">Ajuste as metas em Mais → Ajustes.</div>`)}
 
 /* ----- Mais ----- */
 function vMore(){const T=(v,i,t,s)=>`<button class="tile" onclick="go('${v}')"><span>${i}</span>${t}<small>${s}</small></button>`;
- return head('Mais')+`<div class="grid">${T('plan','🌱','Planejamento','Fixos e próximos meses')}${T('cards','🪙','Cartões','Faturas e limites')}${T('fam','💚','Contas com família','Quem pagou e quanto devo')}${T('inv','💰','Investimentos','Patrimônio e aportes')}${T('wish','👑','Compras 2027','O que quero comprar')}${T('notes','⭐','Pesquisas e ideias','Espaço livre')}${T('cfg','🔑','Ajustes e backup','Metas, listas, exportar')}</div>`}
+ return head('Mais')+`<div class="grid">${T('plan',I.cal,'Planejamento','Fixos e próximos meses')}${T('cards',I.card,'Cartões','Faturas e limites')}${T('fam',I.fam,'Contas com família','Quem pagou e quanto devo')}${T('inv',I.up,'Investimentos','Patrimônio e aportes')}${T('wish',I.bag,'Compras 2027','O que quero comprar')}${T('notes',I.bulb,'Pesquisas e ideias','Espaço livre')}${T('cfg',I.gear,'Ajustes e backup','Metas, listas, exportar')}</div>`}
 
 /* ----- Planejamento ----- */
 function vPlan(){const E=expand(),cur=ymNow();
@@ -260,7 +256,7 @@ function vFam(){const D=debts(),P=S.cfg.people.filter(p=>p!=='Eu');
  return back+head('Contas com familiares','Quem pagou e quanto devo')
  +`<div class="card"><h3>Total a devolver</h3><div class="big a">${R(famPend())}</div></div>`
  +`<div class="kpis">${P.map(p=>kpi(esc(p),R(famPend(p)),famPend(p)?'a':'')).join('')}</div>`
- +card('Pendentes ('+pend.length+')',pend.map(row).join('')||empty('Nenhuma dívida pendente ✨'))
+ +card('Pendentes ('+pend.length+')',pend.map(row).join('')||empty('Nenhuma dívida pendente ✅'))
  +card('Quitadas e ajudas',done.map(row).join('')||empty('Nada ainda.'))
  +`<div class="note">Regra: tudo que um familiar paga começa como dívida sua. "Retirar da dívida" transforma em ajuda — o gasto continua no seu custo de vida, só deixa de ser valor a devolver.</div>`}
 function devolver(id){const t=S.tx.find(x=>x.id===id),rest=t.amount-t.debt.paid;form('Registrar devolução',[{k:'v',l:'Valor devolvido (restante '+R(rest)+')',t:'num',val:fmtN(rest)},{k:'d',l:'Data',t:'date',val:today()}],v=>{const x=Math.min(num(v.v),rest);if(!x)return 'Informe o valor';t.debt.paid+=x;t.debt.hist.push({d:v.d,x:'Devolvido '+R(x)});if(t.debt.paid>=t.amount-0.005){t.debt.status='quitada';t.debt.hist.push({d:v.d,x:'Quitada'})}save();render()})}
@@ -374,6 +370,7 @@ const VIEWS={home:vHome,mov:vMov,ind:vInd,more:vMore,plan:vPlan,cards:vCards,fam
 /* ícone da tela de início */
 try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,'#9b8cff');g.addColorStop(1,'#ff7ab6');x.fillStyle='#0b0d12';x.fillRect(0,0,180,180);x.fillStyle=g;x.beginPath();x.arc(90,90,62,0,7);x.fill();x.fillStyle='#fff';x.font='bold 54px -apple-system,Helvetica,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('R$',90,94);$('#ati').href=c.toDataURL('image/png')}catch(e){}
 
+$('#nav').innerHTML=`<button data-v="home" onclick="go('home')"><span>${I.home}</span>Início</button> <button data-v="mov" onclick="go('mov')"><span>${I.list}</span>Movim.</button> <button class="plus" onclick="txForm()">+</button> <button data-v="ind" onclick="go('ind')"><span>${I.fly}</span>Independ.</button> <button data-v="more" onclick="go('more')"><span>${I.menu}</span>Mais</button>`;
 render();
 </script>
 </body>
