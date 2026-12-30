@@ -133,7 +133,10 @@ function defState(){return{v:1,tx:[],invest:[],wish:[],notes:[],
  cfg:{people:['Eu','Mãe','Pai','Irmã'],cats:CATS.slice(),metaMin:3000,metaIdeal:5000,investMin:100,reservaPct:10,varEst:700,folgaPct:15,v:2,budget:{},lastBackup:0},
  future:[{id:uid(),name:'Faculdade (FIAP)',amount:1540,status:'eu'},{id:uid(),name:'Academia',amount:109.99,status:'familia'},{id:uid(),name:'Internet',amount:35,status:'eu'},{id:uid(),name:'Assinaturas (Apple, Cominaqui…)',amount:47,status:'eu'},{id:uid(),name:'Uber / transporte',amount:150,status:'eu',obs:'média 2026'},{id:uid(),name:'Alimentação, mercado e iFood',amount:450,status:'eu',obs:'estimativa'},{id:uid(),name:'Terapia',amount:400,status:'futuro',obs:'estimativa — pesquisar'},{id:uid(),name:'Plano de saúde',amount:300,status:'futuro',obs:'estimativa — pesquisar'}]}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.tx))return migrate(s)}catch(e){}return defState()}
-function migrate(s){const d=defState(),st=Object.assign(d,s);st.cfg=Object.assign(defState().cfg,s.cfg||{});st.cfg.budget=st.cfg.budget||{};if(!st.future)st.future=defState().future;
+function fixRows(s){let n=0;s.tx=(s.tx||[]).map(t=>{if(!Array.isArray(t))return t;n++;const[id,ty,amount,desc,date,cat,method,account,payer,fixed,inst]=t;const o={id,h26:1,type:ty==='E'?'Entrada':'Saída',amount,desc,date,cat,method,account,payer,fixed:!!fixed,inst};if(o.type==='Saída'&&payer!=='Eu')o.debt={status:'ajuda',paid:0,hist:[{d:'2026-12-30',x:'Histórico 2026: importado como ajuda'}]};return o}).filter(t=>t&&t.date);
+ if(Array.isArray(s.inv)){s.invest=(s.invest||[]).concat(s.inv.map((r,i)=>Array.isArray(r)?{id:'h26i-'+i,h26:1,kind:r[0],amount:r[1],where:r[2],motivo:r[3],date:r[4]}:r).filter(x=>!(s.invest||[]).some(y=>y.id===x.id)));delete s.inv}
+ if(n){s.cfg=s.cfg||{};s.cfg.h26=Date.now();(s.cards||[]).forEach(c=>{c.paid=c.paid||{};const lim=c.owner==='Eu'?'2026-12':'2027-01';for(let m='2026-01';m<=lim;m=addM(m,1))c.paid[m]=true})}delete s.tipo;delete s.app;return s}
+function migrate(s){s=fixRows(s);const d=defState(),st=Object.assign(d,s);st.cfg=Object.assign(defState().cfg,s.cfg||{});st.cfg.budget=st.cfg.budget||{};if(!st.future)st.future=defState().future;
  const i=st.cfg.cats.indexOf('Transporte & Uber');if(i>=0){st.cfg.cats.splice(i,1,'Transporte','Uber');(st.tx||[]).forEach(t=>{if(t.cat==='Transporte & Uber')t.cat=/uber|99/i.test(t.desc)?'Uber':'Transporte'});(st.fixed||[]).forEach(t=>{if(t.cat==='Transporte & Uber')t.cat='Transporte'})}
  if(!st.cfg.cats.includes('Uber'))st.cfg.cats.push('Uber');
  if(((s.cfg||{}).v||1)<2){const OLD=['Moradia & Contas','Alimentação','Mercado','Transporte','Uber','Educação','Saúde & Academia','Assinaturas','Lazer & Social','Roupas & Beleza','Igreja & Doações','Presentes','Pets','Viagens','Taxas & Juros','Outros'];
@@ -428,7 +431,10 @@ function exportB(){const txt=JSON.stringify(S),name='finance2027-backup-'+today(
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();done();
  function done(){S.cfg.lastBackup=Date.now();save();render()}}
 function copyB(){const txt=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{S.cfg.lastBackup=Date.now();save();alert('Backup copiado! Cole numa nota ou mensagem para guardar.');render()}).catch(()=>prompt('Copie o texto:',txt))}
-function restore(txt){try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Substituir os dados atuais pelo backup ('+d.tx.length+' movimentações)?'))return;S=migrate(d);save();alert('Backup restaurado ✅');go('home')}catch(e){alert('Arquivo de backup inválido.')}}
+function restore(txt){let d;try{d=JSON.parse(txt)}catch(e){alert('Não consegui ler esse arquivo.');return}
+ if(d&&d.tipo==='historico2026'||(d&&Array.isArray(d.tx)&&Array.isArray(d.tx[0]))){H26=d;S.cfg.h26=0;importH26(true);go('home');return}
+ if(!d||!Array.isArray(d.tx)){alert('Esse arquivo não é um backup do app.');return}
+ if(!confirm('Substituir os dados atuais pelo backup ('+d.tx.length+' movimentações)?'))return;S=migrate(d);save();go('home');alert('Backup restaurado.')}
 function importFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(f);inp.value=''}
 function pasteB(){form('Colar backup',[{k:'t',l:'Cole aqui o texto do backup',t:'area'}],v=>{restore(v.t)})}
 function resetAll(){if(confirm('Apagar TODOS os dados? Faça um backup antes.')&&confirm('Tem certeza mesmo?')){S=defState();save();go('home')}}
