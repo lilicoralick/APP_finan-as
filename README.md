@@ -1,4 +1,4 @@
-# Personal Finance 2027 🌿
+# Finance APP 
 
 Aplicativo pessoal de controle financeiro (HTML único, funciona offline no iPhone).
 
